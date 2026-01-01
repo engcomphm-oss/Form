@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمایش آزمون - پرسلاین</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            color: #3498db;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .exam-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 12px 25px;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-box i {
+            margin-left: 8px;
+            color: #3498db;
+        }
+        
+        .frame-container {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .frame-header {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .frame-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .frame-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .frame-controls button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .frame-controls button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .frame-wrapper {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 0.5s;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .instructions {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f1f1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ul {
+            list-style-type: none;
+            padding-right: 15px;
+        }
+        
+        .instructions li {
+            margin-bottom: 15px;
+            padding-right: 10px;
+            position: relative;
+        }
+        
+        .instructions li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            right: -15px;
+            font-size: 1.5rem;
+        }
+        
+        .instructions i {
+            color: #3498db;
+            margin-left: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .responsive-info {
+            display: none;
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            color: #1565c0;
+        }
+        
+        @media (max-width: 768px) {
+            .frame-wrapper {
+                height: 500px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .frame-controls {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .responsive-info {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .frame-wrapper {
+                height: 400px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .info-box {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-poll"></i> سیستم برگزاری آزمون آنلاین</h1>
+            <p class="subtitle">آزمون به صورت کاملا تعاملی و در محیطی امن برگزار می‌شود</p>
+            
+            <div class="exam-info">
+                <div class="info-box">
+                    <i class="fas fa-clock"></i>
+                    <span>مدت زمان: متغیر</span>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-question-circle"></i>
+                    <span>تعداد سوالات: متناسب با آزمون</span>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-laptop"></i>
+                    <span>قابل نمایش در تمام دستگاه‌ها</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="frame-container">
+            <div class="frame-header">
+                <div class="frame-title">
+                    <i class="fas fa-external-link-alt"></i>
+                    محتوای آزمون
+                </div>
+                <div class="frame-controls">
+                    <button id="reload-btn">
+                        <i class="fas fa-redo"></i>
+                        بارگذاری مجدد
+                    </button>
+                    <button id="fullscreen-btn">
+                        <i class="fas fa-expand"></i>
+                        نمایش تمام صفحه
+                    </button>
+                </div>
+            </div>
+            
+            <div class="frame-wrapper">
+                <div class="loading" id="loading">
+                    <div class="loader"></div>
+                    <p>در حال بارگذاری آزمون، لطفاً صبر کنید...</p>
+                </div>
+                <iframe 
+                    id="examFrame"
+                    src="https://survey.porsline.ir/s/m5m32lGh"
+                    title="آزمون آنلاین"
+                    allow="camera; microphone; fullscreen"
+                    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals">
+                </iframe>
+            </div>
+        </div>
+        
+        <div class="responsive-info">
+            <i class="fas fa-mobile-alt"></i>
+            برای تجربه بهتر در موبایل، دستگاه خود را به صورت افقی نگه دارید.
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> راهنمای شرکت در آزمون</h3>
+            <ul>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    قبل از شروع آزمون اتصال اینترنت خود را بررسی کنید.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    برای بهترین تجربه کاربری، از مرورگرهای به روز استفاده نمایید.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    در صورت بروز هرگونه مشکل، دکمه «بارگذاری مجدد» را بزنید.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    بعد از اتمام آزمون، نتیجه را ذخیره یا پرینت کنید.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    در صورت نیاز به محیط بزرگتر، از دکمه «نمایش تمام صفحه» استفاده کنید.
+                </li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>© ۲۰۲۳ سیستم آزمون آنلاین - تمامی حقوق محفوظ است</p>
+            <p>محتوای آزمون از طریق سرویس پرسلاین ارائه می‌شود</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const iframe = document.getElementById('examFrame');
+            const loading = document.getElementById('loading');
+            const reloadBtn = document.getElementById('reload-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const frameWrapper = document.querySelector('.frame-wrapper');
+            
+            // مخفی کردن لودر پس از بارگذاری iframe
+            iframe.addEventListener('load', function() {
+                setTimeout(() => {
+                    loading.style.opacity = '0';
+                    setTimeout(() => {
+                        loading.style.display = 'none';
+                    }, 500);
+                }, 1000);
+            });
+            
+            // بارگذاری مجدد iframe
+            reloadBtn.addEventListener('click', function() {
+                loading.style.display = 'flex';
+                loading.style.opacity = '1';
+                iframe.src = iframe.src;
+            });
+            
+            // حالت تمام صفحه
+            fullscreenBtn.addEventListener('click', function() {
+                if (!document.fullscreenElement) {
+                    if (frameWrapper.requestFullscreen) {
+                        frameWrapper.requestFullscreen();
+                    } else if (frameWrapper.webkitRequestFullscreen) {
+                        frameWrapper.webkitRequestFullscreen();
+                    } else if (frameWrapper.msRequestFullscreen) {
+                        frameWrapper.msRequestFullscreen();
+                    }
+                    fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i> خروج از حالت تمام صفحه';
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                    fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i> نمایش تمام صفحه';
+                }
+            });
+            
+            // تشخیص تغییر حالت تمام صفحه
+            document.addEventListener('fullscreenchange', updateFullscreenButton);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+            document.addEventListener('msfullscreenchange', updateFullscreenButton);
+            
+            function updateFullscreenButton() {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
+                    fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i> نمایش تمام صفحه';
+                }
+            }
+            
+            // نمایش پیام در صورت خطای بارگذاری
+            iframe.addEventListener('error', function() {
+                loading.innerHTML = `
+                    <div style="color: #e74c3c; font-size: 3rem; margin-bottom: 20px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">خطا در بارگذاری آزمون</h3>
+                    <p style="text-align: center; margin-bottom: 20px; max-width: 400px;">
+                        متأسفانه آزمون در حال حاضر قابل بارگذاری نیست. لطفاً اتصال اینترنت خود را بررسی کرده و مجدداً تلاش کنید.
+                    </p>
+                    <button id="retry-btn" style="background: #3498db; color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-size: 1rem;">
+                        تلاش مجدد
+                    </button>
+                `;
+                
+                document.getElementById('retry-btn').addEventListener('click', function() {
+                    loading.innerHTML = `
+                        <div class="loader"></div>
+                        <p>در حال بارگذاری آزمون، لطفاً صبر کنید...</p>
+                    `;
+                    iframe.src = iframe.src;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
